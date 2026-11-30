@@ -399,6 +399,25 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
 .booking .book-sub { margin-top: 40px; }
 @media print { .booking { break-before: page; } .booking tr { break-inside: avoid; } .booking table { box-shadow: none; } }
 </style>
+<!--MAPS:HEAD--><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><style>
+/* trip maps */
+.tripmap { max-width: var(--wide, 1080px); margin: 28px auto 34px; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 50px -24px rgba(11, 23, 34, .45); border: 1px solid rgba(0, 0, 0, .06); background: #eef1f4; }
+.tripmap .map { height: 360px; }
+.tripmap.big .map { height: 520px; }
+.tripmap .cap { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 16px; background: #fff; font: 500 12px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; color: #3a3a3c; }
+.tripmap .cap b { font-weight: 600; }
+.tripmap .sw { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+.tripmap .sw.dash { background-color: transparent !important; background-image: linear-gradient(90deg, currentColor 60%, transparent 0) !important; background-size: 8px 4px; }
+.tm-pin { width: 26px; height: 26px; border-radius: 50%; color: #fff; display: grid; place-items: center; font: 700 12px/1 -apple-system, 'SF Pro Text', Arial, sans-serif; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.tm-pin.stay { background: #0b1722 !important; color: #e6c378; border-color: #e6c378; }
+.tm-base { width: 14px; height: 14px; border-radius: 50%; background: #0b1722; border: 3px solid #e6c378; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.tm-base.trip { background: #fff; border-color: #0b1722; }
+.leaflet-tooltip.tm-lbl { background: rgba(255, 255, 255, .92); border: 0; border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); font: 600 12px/1.25 -apple-system, 'SF Pro Text', Arial, sans-serif; color: #0b1722; padding: 5px 8px; }
+.leaflet-tooltip.tm-lbl small { display: block; font-weight: 500; color: #6e6e73; letter-spacing: .02em; }
+.leaflet-popup-content { font: 13px/1.45 -apple-system, 'SF Pro Text', Arial, sans-serif; margin: 10px 14px; }
+.leaflet-popup-content b { color: #0b1722; }
+@media print { .tripmap { break-inside: avoid; box-shadow: none; } .tripmap .map { height: 300px; } .tripmap.big .map { height: 420px; } .leaflet-control-zoom { display: none; } }
+</style><!--/MAPS:HEAD-->
 </head>
 <body>
 <nav class="topnav" aria-label="Chapters">
@@ -458,6 +477,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
 <section class="route" id="contents">
   <div class="eyebrow">THE ROUTE, DAY BY DAY</div>
   <h2>The whole journey, <em>on one page</em></h2>
+  <div class="tripmap big" id="map-overview"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#0F7B8A;color:#0F7B8A"></i><b>Vienna → Salzburg</b> · Dec 20 · train</span><span><i class="sw" style="background:#2E86AB;color:#2E86AB"></i><b>Salzburg → Hallstatt</b> · Dec 22 · train + ferry</span><span><i class="sw" style="background:#3A7D44;color:#3A7D44"></i><b>Hallstatt → Leogang</b> · Dec 23 · train</span><span><i class="sw" style="background:#00897B;color:#00897B"></i><b>Leogang → Innsbruck</b> · Dec 26 · train</span><span><i class="sw" style="background:#283593;color:#283593"></i><b>Innsbruck → Munich</b> · Dec 28 · train</span><span><i class="sw dash" style="background:#6A1B9A;color:#6A1B9A"></i><b>Munich → Neuschwanstein</b> · Dec 29 · car, day trip</span><span><i class="sw dash" style="background:#00838F;color:#00838F"></i><b>Munich → Tegernsee</b> · Dec 30 · car, day trip</span><span><i class="sw" style="background:#E65100;color:#E65100"></i><b>Munich → Prague</b> · Dec 31 · train</span></div></div><!--/tripmap-->
+  
   <div class="leg">
     <div class="leg-head">
       <h3><a href="#chapter-1">I. <em>Vienna</em>, the imperial overture</a></h3>
@@ -776,6 +797,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY ONE · THURSDAY, DEC 17 · ARRIVAL &amp; FIRST LIGHT</div>
   <h2>Your first night <em>in Vienna</em></h2>
   <p class="lede">You land at <strong>1:10pm</strong> on QR183, and it's dark by 4:30 in mid-December — so day one is a proper rest, the old town lit up after dark, and a long, candle-lit honeymoon dinner. Here's the run of it, from arrival to midnight.</p>
+  <div class="tripmap" id="map-d1"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#B4233A"></i><b>Today's route</b> · 7 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">≈4:51AM</div>
@@ -930,6 +953,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY TWO · FRIDAY, DEC 18 · THE KISS &amp; THE VIENNA WOODS</div>
   <h2>Klimt's gold — <em>and Vienna's own mountain</em></h2>
   <p class="lede"><strong>The idea:</strong> a slow, golden day. Klimt's <em>The Kiss</em> at the Belvedere in the morning, a halal Wiener Schnitzel for lunch, and Vienna's snowy mountain — the <strong>Kahlenberg</strong> — at sunset and blue hour; then the big Christmas market on your doorstep, ice skating through the park, and a slice of Sachertorte to finish. Two rests at the hotel keep it unhurried.</p>
+  <div class="tripmap" id="map-d2"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#C99A3E"></i><b>Today's route</b> · 10 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <figure class="photo photo--inline">
     <img src="images/kiss.jpg" alt="Gustav Klimt, The Kiss, gold-leaf painting of an embracing couple" loading="lazy" decoding="async">
     <figcaption><span class="photo-place">BELVEDERE, VIENNA</span>Klimt's <em>The Kiss</em> (1908–09) — the gold thread of Day Two.</figcaption>
@@ -1165,6 +1190,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY THREE · SATURDAY, DEC 19 · MARKET, PALACE &amp; THE GIANT WHEEL</div>
   <h2>Schönbrunn by lamplight, <em>dinner on the wheel</em></h2>
   <p class="lede"><strong>The idea:</strong> Vienna's best food market on its Saturday morning, the Habsburgs' summer palace by afternoon — so the day ends with sunset at the Gloriette and the palace Christmas market lit up — then dinner on the Giant Wheel from <em>Before Sunrise</em>, and a nightcap on the hotel's corner.</p>
+  <div class="tripmap" id="map-d3"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#7B4FA0"></i><b>Today's route</b> · 9 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <figure class="photo photo--inline">
     <img src="images/schonbrunn.jpg" alt="Schönbrunn Palace in winter" loading="lazy" decoding="async">
     <figcaption><span class="photo-place">SCHÖNBRUNN, VIENNA</span>The Habsburg summer palace, quiet under winter skies.</figcaption>
@@ -1404,6 +1431,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY FOUR · SUNDAY, DEC 20 · WEST TO SALZBURG</div>
   <h2>Westward, into <em>Mozart's city</em></h2>
   <p class="lede">A slow last morning in your own Vienna neighbourhood, then the 10:28 Railjet west. You reach Salzburg with the afternoon still open — just enough for the old town, the fortress at sunset, and the cathedral-square market once its lights come on. Dec 20 is a <strong>Sunday</strong>, so the fortress Advent market (weekends only) is open too — a lucky bit of timing.</p>
+  <div class="tripmap" id="map-d4"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#0F7B8A"></i><b>Today's route</b> · 11 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <figure class="photo photo--inline">
     <img src="images/hohensalzburg.jpg" alt="Hohensalzburg fortress above Salzburg in winter" loading="lazy" decoding="async">
     <figcaption><span class="photo-place">SALZBURG, AUSTRIA</span>Hohensalzburg keeps watch over the snowy old town.</figcaption>
@@ -1595,6 +1624,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY FIVE · MONDAY, DEC 21 · MOZART'S SALZBURG</div>
   <h2>Mozart by day, <em>Hellbrunn at dusk</em></h2>
   <p class="lede"><strong>The idea:</strong> a slow Mozart morning and the locals' view of the fortress from the Kapuzinerberg, a long rest, the <em>Sound of Music</em> gazebo and the Hellbrunn Advent market at dusk — open on this one Monday — then chamber music in the Marble Hall where the Mozart children played.</p>
+  <div class="tripmap" id="map-d5"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#D2691E"></i><b>Today's route</b> · 11 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:00AM</div>
@@ -1823,6 +1854,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY SIX · TUESDAY, DEC 22 · TO THE LAKE</div>
   <h2>To Hallstatt, <em>&amp; the still water</em></h2>
   <p class="lede"><strong>The idea:</strong> the loveliest railway in the Salzkammergut, a little ferry across the lake, and one night in the village after the day-trippers have gone — lunch by the water, the lanes at their quietest, the classic view at blue hour and dinner by the lake.</p>
+  <div class="tripmap" id="map-d6"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#2E86AB"></i><b>Today's route</b> · 9 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:01AM</div>
@@ -2009,6 +2042,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY SEVEN · WEDNESDAY, DEC 23 · THE SALT MINE &amp; SOUTH</div>
   <h2>The salt mountain, <em>then into the Alps</em></h2>
   <p class="lede"><strong>The idea:</strong> up the brand-new funicular to the Skywalk and the world's oldest salt mine, the Bone House and a last lakeside lunch — then an afternoon train through the mountains to your Christmas hotel above Leogang.</p>
+  <div class="tripmap" id="map-d7"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#3A7D44"></i><b>Today's route</b> · 9 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">5:59AM</div>
@@ -2234,6 +2269,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY EIGHT · THURSDAY, DEC 24 · CHRISTMAS EVE IN THE MOUNTAINS</div>
   <h2>A Christmas Eve <em>in the mountains</em></h2>
   <p class="lede"><strong>The idea:</strong> your first morning on skis with a private instructor, a couples' massage for the tired legs, the rooftop pool at sunset under a rising full moon, and the hotel's own Christmas Eve. Shops close at midday today, so the rest of the day stays on your mountain.</p>
+  <div class="tripmap" id="map-d8"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#C2185B"></i><b>Today's route</b> · 3 places, in order — tap a pin for the time</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:03AM</div>
@@ -2418,6 +2455,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY NINE · FRIDAY, DEC 25 · CHRISTMAS ON THE MOUNTAIN</div>
   <h2>A white Christmas <em>on the Asitz</em></h2>
   <p class="lede"><strong>The idea:</strong> the full winter day — a snowboard lesson, the gondola to 1,760 m for the big view, lunch in a mountain hut and a toboggan ride that ends at your hotel door; then a horse-drawn sleigh into the Schwarzleo valley at dusk, two nights after the full moon, and the festive dinner.</p>
+  <div class="tripmap" id="map-d9"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#1565C0"></i><b>Today's route</b> · 7 places, in order — tap a pin for the time</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:03AM</div>
@@ -2619,6 +2658,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY TEN · SATURDAY, DEC 26 · OVER THE TYROL</div>
   <h2>Into the Tyrol, <em>the Golden Roof by lamplight</em></h2>
   <p class="lede"><strong>The idea:</strong> a last mountain morning, a direct train into the Tyrol, and Innsbruck's old town lit for the holidays — with your base up in Igls, the quiet village on the sunny terrace above the city. It's St Stephen's Day, a public holiday: shops are shut, but the Maria-Theresien-Straße market and the restaurants are open.</p>
+  <div class="tripmap" id="map-d10"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#00897B"></i><b>Today's route</b> · 11 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">≈6:04AM</div>
@@ -2811,6 +2852,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY ELEVEN · SUNDAY, DEC 27 · PEAKS &amp; CRYSTAL</div>
   <h2>The Top of Innsbruck <em>&amp; a world of crystal</em></h2>
   <p class="lede"><strong>The idea:</strong> from the city to 2,256 m in twenty minutes — the Nordkette in the morning light, the highest Christmas market on the way down, Tyrol's oldest café, and Swarovski's crystal garden as it lights up at dusk.</p>
+  <div class="tripmap" id="map-d11"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#8E6C3A"></i><b>Today's route</b> · 10 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:09AM</div>
@@ -3016,6 +3059,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY TWELVE · MONDAY, DEC 28 · INTO BAVARIA</div>
   <h2>Munich's old town, <em>lit for winter</em></h2>
   <p class="lede"><strong>The idea:</strong> over the border to Munich and behind the scenes at FC Bayern's Allianz Arena, then your Airbnb in Baierbrunn, in the quiet Isar valley — and the old town lit for the holidays.</p>
+  <div class="tripmap" id="map-d12"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#283593"></i><b>Today's route</b> · 8 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:09AM</div>
@@ -3189,6 +3234,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY THIRTEEN · TUESDAY, DEC 29 · BAVARIA'S FAIRY-TALE CASTLE</div>
   <h2>Neuschwanstein, <em>Ludwig's dream</em></h2>
   <p class="lede"><strong>The idea:</strong> a winter drive to the fairy-tale castle above the snowy Alpsee — the tour in the late morning, a lakeside walk, and back across the Bavarian countryside at dusk.</p>
+  <div class="tripmap" id="map-d13"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#6A1B9A"></i><b>Today's route</b> · 7 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:10AM</div>
@@ -3334,6 +3381,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY FOURTEEN · WEDNESDAY, DEC 30 · LAKES &amp; ROOFTOPS</div>
   <h2>The Tegernsee, <em>then Munich from above</em></h2>
   <p class="lede"><strong>The idea:</strong> a slow drive to the Tegernsee, a Bavarian lake ringed by snowy mountains, then back to Munich for its most dazzling little church, sunset from the Alter Peter tower, the river surfers and a last Munich dinner.</p>
+  <div class="tripmap" id="map-d14"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#00838F"></i><b>Today's route</b> · 8 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:10AM</div>
@@ -3553,6 +3602,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY FIFTEEN · THURSDAY, DEC 31 · NEW YEAR'S EVE</div>
   <h2>Into Prague <em>for Silvester</em></h2>
   <p class="lede"><strong>The idea:</strong> a direct morning train to Prague, a rest, the Old Town from its tower at dusk and its square lit for the holidays, a halal New Year's Eve dinner — and midnight away from the crowds. Your Prague hotel isn't chosen yet: this plan assumes the Old Town or New Town.</p>
+  <div class="tripmap" id="map-d15"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#E65100"></i><b>Today's route</b> · 10 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">6:10AM</div>
@@ -3700,6 +3751,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY SIXTEEN · FRIDAY, JAN 1 · THE YEAR TURNS</div>
   <h2>Across the bridge <em>to the Castle</em></h2>
   <p class="lede"><strong>The idea:</strong> a late, slow first morning of the year, your first walk across Charles Bridge as a married couple, Malá Strana and the Castle — then a halal dinner and Wenceslas Square by night.</p>
+  <div class="tripmap" id="map-d16"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#AD1457"></i><b>Today's route</b> · 9 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">≈6:02AM</div>
@@ -3857,6 +3910,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY SEVENTEEN · SATURDAY, JAN 2 · THE LAST WANDER</div>
   <h2>Josefov, the Klementinum <em>&amp; Vyšehrad at sunset</em></h2>
   <p class="lede"><strong>The idea:</strong> the last full day — the old Jewish Quarter's lanes, the most beautiful library in Europe, a vegetarian lunch, a rest, and Prague's other castle, Vyšehrad, at sunset — then a farewell dinner.</p>
+  <div class="tripmap" id="map-d17"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#5D4037"></i><b>Today's route</b> · 8 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">≈6:02AM</div>
@@ -4009,6 +4064,8 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <div class="eyebrow">DAY EIGHTEEN · SUNDAY, JAN 3 → MONDAY, JAN 4 · HOMEWARD</div>
   <h2>Home, <em>by way of Doha</em></h2>
   <p class="lede">A slow last Prague morning, an early-afternoon flight, an evening connection at Hamad airport, and home to Kuala Lumpur on Monday afternoon. Times are local: Prague (UTC+1), Doha (UTC+3), Kuala Lumpur (UTC+8).</p>
+  <div class="tripmap" id="map-d18"><div class="map"></div><div class="cap"><span><i class="sw" style="background:#546E7A"></i><b>Today's route</b> · 4 places, in order — tap a pin for the time</span><span><b style="color:#0b1722">H</b> · where you sleep</span></div></div><!--/tripmap-->
+  
   <div class="timeline">
     <div class="slot">
       <div class="time">≈6:02AM</div>
@@ -4288,5 +4345,44 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   <p>Drafted with Dia</p>
 </footer>
 </main>
+<!--MAPS:BODY--><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script type="application/json" id="tripmap-data">{"days":[{"day":1,"color":"#B4233A","places":[{"ll":[48.1203,16.5631],"n":1,"stay":false,"visits":[["1:10–2:00PM","Land, then Dhuhr & Asr at the airport"]],"label":"1"},{"ll":[48.20834,16.35479],"n":2,"stay":true,"visits":[["3:00–4:30PM","Rest — Maghrib & Isha before you go out"]],"label":"H"},{"ll":[48.20846,16.37204],"n":3,"stay":false,"visits":[["4:45–5:15PM","St Stephen's floodlit"]],"label":"2"},{"ll":[48.20837,16.3702],"n":4,"stay":false,"visits":[["5:15–6:20PM","The Graben & Kohlmarkt lights, then Demel"]],"label":"3"},{"ll":[48.20526,16.37453],"n":5,"stay":false,"visits":[["7:00–9:30PM","A honeymoon dinner at TIAN"]],"label":"4"},{"ll":[48.20289,16.37972],"n":6,"stay":false,"visits":[["9:30–10:00PM","A quiet walk in the Stadtpark"]],"label":"5"},{"ll":[48.21156,16.36145],"n":7,"stay":false,"visits":[["10:15–11:45PM","A nightcap at Café Landtmann"]],"label":"6"}],"seq":[1,2,3,4,5,6,7]},{"day":2,"color":"#C99A3E","places":[{"ll":[48.20834,16.35479],"n":1,"stay":true,"visits":[["5:46AM","Fajr, then sleep in"],["1:30–2:30PM","Back to the hotel — Dhuhr, Asr & a rest"],["5:40–6:45PM","Rest — Isha at 5:43"]],"label":"H"},{"ll":[48.1897,16.37613],"n":2,"stay":false,"visits":[["8:30–9:30AM","Breakfast at Café Goldegg"]],"label":"1"},{"ll":[48.19154,16.38089],"n":3,"stay":false,"visits":[["10:00–11:15AM","The Upper Belvedere — The Kiss"]],"label":"2"},{"ll":[48.20307,16.3718],"n":4,"stay":false,"visits":[["11:45AM–1PM","A halal Wiener Schnitzel at Levante"]],"label":"3"},{"ll":[48.20385,16.37055],"n":5,"stay":false,"visits":[["1:00–1:20PM","Photos at the HIIICH Teddy Café"]],"label":"4"},{"ll":[48.27634,16.33307],"n":6,"stay":false,"visits":[["3:00–4:50PM","The Kahlenberg at sunset & blue hour"]],"label":"5"},{"ll":[48.20887,16.35861],"n":7,"stay":false,"visits":[["6:45–8:00PM","Rathausplatz — the big market & skating in the park"]],"label":"6"},{"ll":[48.21208,16.36159],"n":8,"stay":false,"visits":[["8:00–9:30PM","Dinner at Al Fayrooz"]],"label":"7"},{"ll":[48.20388,16.36979],"n":9,"stay":false,"visits":[["9:45–10:50PM","Sachertorte at Café Sacher"]],"label":"8"},{"ll":[48.20464,16.36826],"n":10,"stay":false,"visits":[["10:50–11:10PM","The Albertina terrace & the floodlit Opera"]],"label":"9"}],"seq":[1,2,3,4,5,1,6,1,7,8,9,10]},{"day":3,"color":"#7B4FA0","places":[{"ll":[48.20834,16.35479],"n":1,"stay":true,"visits":[["5:47AM","Fajr, then sleep in"],["6:00–7:15PM","Rest — Maghrib & Isha together"]],"label":"H"},{"ll":[48.19984,16.36117],"n":2,"stay":false,"visits":[["9:00–10:00AM","Breakfast at Café Sperl"]],"label":"1"},{"ll":[48.19818,16.36262],"n":3,"stay":false,"visits":[["10:00–11:45AM","The Naschmarkt & the Saturday flea market"]],"label":"2"},{"ll":[48.19593,16.35739],"n":4,"stay":false,"visits":[["11:45AM–12:50PM","A halal Persian lunch at Apadana"]],"label":"3"},{"ll":[48.19315,16.34393],"n":5,"stay":false,"visits":[["1:00–1:20PM","Dhuhr & Asr at Masjid As-Sunnah"]],"label":"4"},{"ll":[48.18499,16.31157],"n":6,"stay":false,"visits":[["2:00–3:15PM","Schönbrunn — the Palace Ticket"],["4:30–5:30PM","The palace Christmas market at blue hour"]],"label":"5"},{"ll":[48.32564,16.2166],"n":7,"stay":false,"visits":[["3:15–4:25PM","Up to the Gloriette for sunset"]],"label":"6"},{"ll":[48.21674,16.39591],"n":8,"stay":false,"visits":[["7:30–9:00PM","Dinner on the Riesenrad"]],"label":"7"},{"ll":[48.2093,16.35486],"n":9,"stay":false,"visits":[["9:30–11:30PM","A nightcap at Café Eiles"]],"label":"8"}],"seq":[1,2,3,4,5,6,7,6,1,8,9]},{"day":4,"color":"#0F7B8A","places":[{"ll":[48.20835,16.3725],"n":1,"stay":false,"visits":[["5:47AM","Fajr, then pack"]],"label":"1"},{"ll":[48.21074,16.34378],"n":2,"stay":false,"visits":[["8:15–9:30AM","A Josefstadt farewell — Café Hummel"]],"label":"2"},{"ll":[48.2104,16.3497],"n":3,"stay":false,"visits":[["9:30–9:50AM","Piaristenplatz on the way back"]],"label":"3"},{"ll":[47.81083,13.04353],"n":4,"stay":true,"visits":[["1:00–1:15PM","Drop bags at the arte Hotel"],["6:15–7:30PM","Check in, rest — Maghrib & Isha"],["10:30PM–12AM","Back at the hotel"]],"label":"H"},{"ll":[47.81387,13.05023],"n":5,"stay":false,"visits":[["1:15–1:40PM","Dhuhr & Asr at the ATIB mosque"]],"label":"4"},{"ll":[48.31439,16.18111],"n":6,"stay":false,"visits":[["2:00–3:00PM","Getreidegasse & Café Tomaselli"]],"label":"5"},{"ll":[47.79521,13.0481],"n":7,"stay":false,"visits":[["3:15–5:00PM","Hohensalzburg at sunset — the fortress Advent market"]],"label":"6"},{"ll":[47.79624,13.04714],"n":8,"stay":false,"visits":[["5:00–5:15PM","Down the star-lit Festungsgasse"]],"label":"7"},{"ll":[47.79791,13.04545],"n":9,"stay":false,"visits":[["5:15–6:15PM","The Christkindlmarkt on Dom- & Residenzplatz"]],"label":"8"},{"ll":[48.31485,16.18093],"n":10,"stay":false,"visits":[["7:45–9:00PM","Dinner at Maharaja"]],"label":"9"},{"ll":[47.80176,13.04218],"n":11,"stay":false,"visits":[["9:00–10:15PM","The quiet night walk"]],"label":"10"}],"seq":[1,2,3,4,5,6,7,8,9,4,10,11,4]},{"day":5,"color":"#D2691E","places":[{"ll":[47.81083,13.04353],"n":1,"stay":true,"visits":[["6:00AM","Fajr, then sleep in"],["1:45–3:15PM","Rest at the hotel"],["6:15–7:40PM","Rest — Maghrib & Isha together"],["10:45PM–12AM","Back at the hotel"]],"label":"H"},{"ll":[47.80186,13.04383],"n":2,"stay":false,"visits":[["8:30–9:45AM","Breakfast at Café Bazar"]],"label":"1"},{"ll":[47.80265,13.04377],"n":3,"stay":false,"visits":[["10:00–11:00AM","Mozart's Residence"]],"label":"2"},{"ll":[47.80411,13.05759],"n":4,"stay":false,"visits":[["11:00–11:50AM","Up the Kapuzinerberg to the Hettwerbastei"]],"label":"3"},{"ll":[47.80142,13.04058],"n":5,"stay":false,"visits":[["12:00–1:00PM","Halal lunch at Indian Palace"]],"label":"4"},{"ll":[47.8106,13.0546],"n":6,"stay":false,"visits":[["1:15–1:45PM","Dhuhr & Asr at the ATIB mosque"]],"label":"5"},{"ll":[47.763,13.0617],"n":7,"stay":false,"visits":[["3:45–4:30PM","The Sound of Music gazebo at sunset"]],"label":"6"},{"ll":[47.76259,13.06002],"n":8,"stay":false,"visits":[["4:30–5:45PM","The Hellbrunner Adventzauber"]],"label":"7"},{"ll":[47.80466,13.04164],"n":9,"stay":false,"visits":[["7:40–8:00PM","Through the lit Mirabell Gardens"]],"label":"8"},{"ll":[47.8058,13.0419],"n":10,"stay":false,"visits":[["8:00–9:45PM","Mozart in the Marble Hall"]],"label":"9"},{"ll":[47.81427,13.04121],"n":11,"stay":false,"visits":[["10:00–10:45PM","A late halal bite at Kebap Kolo"]],"label":"10"}],"seq":[1,2,3,4,5,6,1,7,8,1,9,10,11,1]},{"day":6,"color":"#2E86AB","places":[{"ll":[47.81083,13.04353],"n":1,"stay":true,"visits":[["6:01AM","Fajr, then a slow start"],["9:00–9:15AM","Back for the bags"]],"label":"H"},{"ll":[47.80738,13.04361],"n":2,"stay":false,"visits":[["7:40–9:00AM","Breakfast at Café Fingerlos"]],"label":"1"},{"ll":[47.81306,13.04585],"n":3,"stay":false,"visits":[["9:15–9:50AM","Supplies for tomorrow's breakfast"]],"label":"2"},{"ll":[47.565,13.65038],"n":4,"stay":true,"visits":[["12:45–1:00PM","Bags to Home in Hallstatt"],["3:00–4:00PM","Check in, Dhuhr & Asr, rest"],["4:45–6:30PM","Maghrib & Isha, a warm-up"],["9:30PM–12AM","A night in by the window"]],"label":"H"},{"ll":[47.55811,13.64706],"n":5,"stay":false,"visits":[["1:00–2:00PM","Lunch at Café Polreich"]],"label":"3"},{"ll":[47.5617,13.64916],"n":6,"stay":false,"visits":[["2:00–3:00PM","The lakeside lanes & the Marktplatz"]],"label":"4"},{"ll":[47.5626,13.6467],"n":7,"stay":false,"visits":[["4:00–4:45PM","Blue hour at the classic viewpoint"]],"label":"5"},{"ll":[47.56278,13.64907],"n":8,"stay":false,"visits":[["6:30–8:30PM","Dinner at Seeauer, Heritage Hotel"]],"label":"6"},{"ll":[47.5622,13.6493],"n":9,"stay":false,"visits":[["8:30–9:30PM","Hallstatt after dark"]],"label":"7"}],"seq":[1,2,1,3,4,5,6,4,7,4,8,9,4]},{"day":7,"color":"#3A7D44","places":[{"ll":[47.565,13.65038],"n":1,"stay":true,"visits":[["5:59AM","Fajr, then breakfast at home"]],"label":"H"},{"ll":[47.5566,13.6457],"n":2,"stay":false,"visits":[["8:40–9:00AM","Walk to the Salzbergbahn"]],"label":"1"},{"ll":[47.559,13.638],"n":3,"stay":false,"visits":[["9:00–9:30AM","Up the new funicular to the Skywalk"]],"label":"2"},{"ll":[47.56202,13.63927],"n":4,"stay":false,"visits":[["9:30–11:15AM","The world's oldest salt mine — Salzwelten"]],"label":"3"},{"ll":[47.5594,13.639],"n":5,"stay":false,"visits":[["11:15–11:45AM","A hot drink at Weitblick 7000"]],"label":"4"},{"ll":[47.5626,13.6488],"n":6,"stay":false,"visits":[["12:15–12:45PM","The Bone House & the church above the lake"]],"label":"5"},{"ll":[47.56245,13.64966],"n":7,"stay":false,"visits":[["12:45–1:45PM","Lunch at Seehotel Grüner Baum"]],"label":"6"},{"ll":[47.5617,13.6497],"n":8,"stay":false,"visits":[["1:45–2:10PM","Bags, Dhuhr & Asr, then the ferry"]],"label":"7"},{"ll":[47.43486,12.70266],"n":9,"stay":true,"visits":[["6:05–6:30PM","The shuttle up to the Forsthofalm"],["6:30–7:00PM","Maghrib & Isha"],["7:00–7:50PM","A first dip in the Sky Spa"],["8:00–9:30PM","A quiet first dinner"],["9:30PM–12AM","An early night"]],"label":"H"}],"seq":[1,2,3,4,5,6,7,8,9]},{"day":8,"color":"#C2185B","places":[{"ll":[47.43486,12.70266],"n":1,"stay":false,"visits":[["6:03AM","Fajr, then a little more sleep"],["7:45–8:45AM","The breakfast buffet"],["12:30–1:15PM","Dhuhr, then a light lunch"],["1:30–2:30PM","A couples' massage"],["2:30–3:00PM","Asr"],["3:00–3:45PM","Christmas on the sun terrace"],["3:45–4:30PM","The rooftop pool at sunset"],["4:30–6:20PM","Maghrib, Isha & dress up"],["6:30–7:30PM","Christmas Eve at the bar"],["7:30–9:30PM","The Christmas dinner"],["9:30–10:30PM","Under the full moon"],["10:30PM–12AM","A quiet Christmas night"]],"label":"1"},{"ll":[47.43919,12.71886],"n":2,"stay":false,"visits":[["9:30–10:00AM","Skis, boots & helmets"]],"label":"2"},{"ll":[47.4385,12.719],"n":3,"stay":false,"visits":[["10:00AM–12:00PM","Your first ski lesson — private, for two"]],"label":"3"}],"seq":[1,2,3,1]},{"day":9,"color":"#1565C0","places":[{"ll":[47.43486,12.70266],"n":1,"stay":false,"visits":[["6:03AM","Fajr, then breakfast"],["1:50–2:10PM","Dhuhr & Asr"],["2:10–4:30PM","A long, warm rest"],["4:30–4:50PM","Maghrib & Isha"],["7:00–9:00PM","The Christmas Day dinner"],["10:00PM–12AM","Pack slowly"]],"label":"1"},{"ll":[47.4385,12.719],"n":2,"stay":false,"visits":[["9:30–11:30AM","Snowboarding — a private taster"]],"label":"2"},{"ll":[47.40569,12.70696],"n":3,"stay":false,"visits":[["11:45AM–12:30PM","Up the Asitzbahn to 1,760 m"]],"label":"3"},{"ll":[47.42754,12.71273],"n":4,"stay":false,"visits":[["12:30–1:15PM","Lunch at the Stöcklalm"]],"label":"4"},{"ll":[47.4236,12.7131],"n":5,"stay":false,"visits":[["1:15–1:45PM","Toboggan home to your hotel"]],"label":"5"},{"ll":[47.42402,12.6739],"n":6,"stay":false,"visits":[["5:15–6:15PM","A horse-drawn sleigh into the Schwarzleotal"]],"label":"6"},{"ll":[47.433,12.721],"n":7,"stay":false,"visits":[["9:00–10:00PM","Night tobogganing — if you still have the energy"]],"label":"7"}],"seq":[1,2,3,4,5,1,6,1,7,1]},{"day":10,"color":"#00897B","places":[{"ll":[47.43486,12.70266],"n":1,"stay":true,"visits":[["≈6:04AM","Fajr, then breakfast"],["8:30–9:00AM","Check out"]],"label":"H"},{"ll":[47.4335,12.718],"n":2,"stay":false,"visits":[["9:00–10:30AM","A winter hike down to Hütten"]],"label":"1"},{"ll":[47.44083,12.70964],"n":3,"stay":false,"visits":[["10:30–11:15AM","Hot chocolate in Hütten"]],"label":"2"},{"ll":[47.26246,11.39928],"n":4,"stay":false,"visits":[["2:00–3:00PM","Dhuhr & Asr, and a halal lunch at Ensar Camii"]],"label":"3"},{"ll":[47.22898,11.40415],"n":5,"stay":true,"visits":[["3:45–4:45PM","Check in, rest — Maghrib & Isha"]],"label":"H"},{"ll":[47.26615,11.39395],"n":6,"stay":false,"visits":[["5:30–6:30PM","The market on Maria-Theresien-Straße"]],"label":"4"},{"ll":[47.26857,11.39328],"n":7,"stay":false,"visits":[["6:30–7:15PM","The Golden Roof by lamplight"]],"label":"5"},{"ll":[47.26738,11.38986],"n":8,"stay":false,"visits":[["7:15–8:45PM","Dinner at Soultans"]],"label":"6"},{"ll":[47.27882,11.41569],"n":9,"stay":false,"visits":[["8:45–9:30PM","The coloured houses across the Inn"]],"label":"7"},{"ll":[47.23851,11.43242],"n":10,"stay":false,"visits":[["9:30–11:00PM","A night drive — the snowy villages above Igls"]],"label":"8"},{"ll":[47.22898,11.40415],"n":11,"stay":true,"visits":[["10:00PM–12AM","At the Sonnenhof"]],"label":"H"}],"seq":[1,2,3,4,5,6,7,8,9,10,11]},{"day":11,"color":"#8E6C3A","places":[{"ll":[47.22898,11.40415],"n":1,"stay":true,"visits":[["6:09AM","Fajr, then breakfast"]],"label":"H"},{"ll":[47.3125,11.386],"n":2,"stay":false,"visits":[["9:30–11:30AM","Up the Nordkette to the Top of Innsbruck"]],"label":"1"},{"ll":[47.306,11.38],"n":3,"stay":false,"visits":[["11:30AM–12:30PM","Lunch at the Seegrube"]],"label":"2"},{"ll":[47.28549,11.39644],"n":4,"stay":false,"visits":[["12:30–1:15PM","The Hungerburg Christmas market"]],"label":"3"},{"ll":[47.2672,11.39263],"n":5,"stay":false,"visits":[["2:15–2:45PM","Coffee at Café Munding"]],"label":"4"},{"ll":[47.29471,11.60116],"n":6,"stay":false,"visits":[["3:30–6:00PM","Swarovski Kristallwelten at dusk"]],"label":"5"},{"ll":[47.29456,11.60214],"n":7,"stay":false,"visits":[["6:00–7:00PM","An early dinner at Daniels"]],"label":"6"},{"ll":[47.28166,11.50753],"n":8,"stay":false,"visits":[["7:00–8:15PM","A night drive to Hall in Tirol"]],"label":"7"},{"ll":[47.22898,11.40415],"n":9,"stay":true,"visits":[["8:45–9:15PM","Maghrib & Isha"]],"label":"H"},{"ll":[47.23103,11.40792],"n":10,"stay":false,"visits":[["9:15PM–12AM","A quiet evening in Igls"]],"label":"8"}],"seq":[1,2,3,4,5,6,7,8,9,10]},{"day":12,"color":"#283593","places":[{"ll":[47.22898,11.40415],"n":1,"stay":true,"visits":[["6:09AM","Fajr, breakfast & check out"]],"label":"H"},{"ll":[48.13892,11.5515],"n":2,"stay":false,"visits":[["12:45–1:45PM","Halal lunch at Sultanahmet Köftecisi"]],"label":"1"},{"ll":[47.26592,11.39233],"n":3,"stay":false,"visits":[["1:50–2:20PM","Dhuhr & Asr"]],"label":"2"},{"ll":[48.21879,11.62363],"n":4,"stay":false,"visits":[["3:15–4:15PM","The Arena Tour"]],"label":"3"},{"ll":[48.21988,11.62464],"n":5,"stay":false,"visits":[["4:15–5:15PM","The FC Bayern Museum"]],"label":"4"},{"ll":[48.02048,11.48655],"n":6,"stay":true,"visits":[["6:00–6:40PM","Check in — Maghrib & Isha"],["9:50PM–12AM","An early night in Baierbrunn"]],"label":"H"},{"ll":[48.13644,11.5635],"n":7,"stay":false,"visits":[["7:15–8:30PM","Dinner at Bab Al Yemen"]],"label":"5"},{"ll":[47.29073,11.58946],"n":8,"stay":false,"visits":[["8:30–9:15PM","The old town, lit for winter"]],"label":"6"}],"seq":[1,2,3,4,5,6,7,8,6]},{"day":13,"color":"#6A1B9A","places":[{"ll":[48.02048,11.48655],"n":1,"stay":true,"visits":[["6:10AM","Fajr, then breakfast"],["4:15–6:00PM","Rest — Maghrib & Isha"],["9:15PM–12AM","Home to Baierbrunn"]],"label":"H"},{"ll":[48.11419,11.50456],"n":2,"stay":false,"visits":[["10:00–10:45AM","Tickets & the walk up"],["12:00–1:00PM","Down to the Alpsee"]],"label":"1"},{"ll":[47.55755,10.7497],"n":3,"stay":false,"visits":[["11:00–11:40AM","The Neuschwanstein tour"]],"label":"2"},{"ll":[47.55519,10.73948],"n":4,"stay":false,"visits":[["1:00–2:00PM","Lunch by the lake"]],"label":"3"},{"ll":[48.10328,11.59281],"n":5,"stay":false,"visits":[["2:00–2:20PM","Dhuhr & Asr"]],"label":"4"},{"ll":[48.14193,11.5607],"n":6,"stay":false,"visits":[["6:30–8:00PM","Dinner at Kashgar"]],"label":"5"},{"ll":[48.14567,11.56569],"n":7,"stay":false,"visits":[["8:00–9:15PM","Night walk: Königsplatz"]],"label":"6"}],"seq":[1,2,3,2,4,5,1,6,7,1]},{"day":14,"color":"#00838F","places":[{"ll":[48.02048,11.48655],"n":1,"stay":true,"visits":[["6:10AM","Fajr, then sleep in"],["8:30–9:30AM","Breakfast at home"],["9:15PM–12AM","Pack — an early start"]],"label":"H"},{"ll":[48.15934,11.75058],"n":2,"stay":false,"visits":[["10:30AM–12:30PM","The lake & the Wallberg"],["12:30–1:30PM","Lakeside lunch"]],"label":"1"},{"ll":[48.13635,11.57014],"n":3,"stay":false,"visits":[["2:45–3:10PM","Dhuhr & Asr at the Münchner Forum für Islam"],["5:30–6:15PM","Maghrib & Isha"]],"label":"2"},{"ll":[48.13521,11.56952],"n":4,"stay":false,"visits":[["3:10–3:30PM","The Asamkirche"]],"label":"3"},{"ll":[48.13511,11.57554],"n":5,"stay":false,"visits":[["3:35–3:55PM","The Viktualienmarkt"]],"label":"4"},{"ll":[48.13646,11.57603],"n":6,"stay":false,"visits":[["3:55–4:40PM","Sunset from the Alter Peter"]],"label":"5"},{"ll":[48.15325,11.59831],"n":7,"stay":false,"visits":[["4:45–5:15PM","The Eisbach surfers at dusk"]],"label":"6"},{"ll":[48.13593,11.57082],"n":8,"stay":false,"visits":[["6:30–8:30PM","A last Munich dinner at Prinz Myshkin"]],"label":"7"}],"seq":[1,2,3,4,5,6,7,3,8,1]},{"day":15,"color":"#E65100","places":[{"ll":[48.02048,11.48655],"n":1,"stay":true,"visits":[["6:10AM","Fajr, then away early"]],"label":"H"},{"ll":[48.1418,11.558],"n":2,"stay":false,"visits":[["7:00–7:50AM","Return the car at München Hbf"]],"label":"1"},{"ll":[48.14073,11.55694],"n":3,"stay":false,"visits":[["8:00–8:40AM","Breakfast at the station"]],"label":"2"},{"ll":[50.08331,14.43071],"n":4,"stay":false,"visits":[["2:30–3:00PM","Dhuhr & Asr at the Al Iman Mosque"]],"label":"3"},{"ll":[50.0888,14.43064],"n":5,"stay":true,"visits":[["3:00–4:15PM","Check in & rest"],["4:15–4:40PM","Maghrib & Isha"]],"label":"H"},{"ll":[50.08698,14.42029],"n":6,"stay":false,"visits":[["4:45–5:30PM","The Old Town Hall Tower at dusk"]],"label":"4"},{"ll":[50.08745,14.42097],"n":7,"stay":false,"visits":[["5:30–6:30PM","The Old Town Square Christmas market"]],"label":"5"},{"ll":[50.08714,14.43421],"n":8,"stay":false,"visits":[["7:00–9:30PM","New Year's Eve dinner at Damascus House"]],"label":"6"},{"ll":[50.081,14.4135],"n":9,"stay":false,"visits":[["9:30–11:15PM","A quiet walk by the river"]],"label":"7"},{"ll":[50.08747,14.42125],"n":10,"stay":false,"visits":[["11:15PM–12:30AM","Midnight — a new year together"]],"label":"8"}],"seq":[1,2,3,4,5,6,7,8,9,10]},{"day":16,"color":"#AD1457","places":[{"ll":[50.0888,14.43064],"n":1,"stay":true,"visits":[["≈6:02AM","Fajr, then sleep in"],["3:30–5:30PM","Rest — Maghrib & Isha"],["8:45PM–12AM","Back to the hotel — an early night"]],"label":"H"},{"ll":[50.08207,14.41873],"n":2,"stay":false,"visits":[["9:15–10:30AM","Breakfast at Café Louvre"]],"label":"1"},{"ll":[50.08649,14.41137],"n":3,"stay":false,"visits":[["10:45–11:30AM","Across Charles Bridge"]],"label":"2"},{"ll":[50.08646,14.40227],"n":4,"stay":false,"visits":[["11:30AM–12:15PM","Through Malá Strana"]],"label":"3"},{"ll":[50.09081,14.40052],"n":5,"stay":false,"visits":[["12:15–1:30PM","Prague Castle"]],"label":"4"},{"ll":[50.08475,14.4266],"n":6,"stay":false,"visits":[["2:00–3:00PM","Lunch at Jaffa"]],"label":"5"},{"ll":[50.08219,14.43006],"n":7,"stay":false,"visits":[["3:00–3:30PM","Dhuhr & Asr at the Islamic Centre"]],"label":"6"},{"ll":[50.08592,14.42588],"n":8,"stay":false,"visits":[["6:00–7:30PM","Dinner at Habibi"]],"label":"7"},{"ll":[50.08159,14.42717],"n":9,"stay":false,"visits":[["7:45–8:45PM","Wenceslas Square by night"]],"label":"8"}],"seq":[1,2,3,4,5,6,7,1,8,9,1]},{"day":17,"color":"#5D4037","places":[{"ll":[50.0888,14.43064],"n":1,"stay":true,"visits":[["≈6:02AM","Fajr, then sleep in"],["8:30–9:30AM","Breakfast"],["2:15–3:30PM","Rest at the hotel"],["5:00–6:30PM","Maghrib & Isha, dress up"],["10:30PM–12AM","The last night"]],"label":"H"},{"ll":[50.08975,14.4181],"n":2,"stay":false,"visits":[["9:45–10:50AM","The Josefov lanes"]],"label":"1"},{"ll":[50.08665,14.41612],"n":3,"stay":false,"visits":[["11:00AM–12:15PM","The Klementinum Baroque Library"]],"label":"2"},{"ll":[50.08834,14.42248],"n":4,"stay":false,"visits":[["12:30–1:30PM","Lunch at Maitrea"]],"label":"3"},{"ll":[50.081,14.4316],"n":5,"stay":false,"visits":[["1:45–2:15PM","Dhuhr & Asr"]],"label":"4"},{"ll":[50.06421,14.41945],"n":6,"stay":false,"visits":[["3:30–5:00PM","Vyšehrad at sunset"]],"label":"5"},{"ll":[50.08405,14.41451],"n":7,"stay":false,"visits":[["7:00–9:00PM","Farewell dinner at Lehká Hlava"]],"label":"6"},{"ll":[50.08388,14.40766],"n":8,"stay":false,"visits":[["9:00–10:30PM","Kampa island & the Lennon Wall"]],"label":"7"}],"seq":[1,2,3,4,5,1,6,1,7,8,1]},{"day":18,"color":"#546E7A","places":[{"ll":[50.08747,14.42125],"n":1,"stay":false,"visits":[["≈6:02AM","Fajr, then pack"]],"label":"1"},{"ll":[50.08776,14.42776],"n":2,"stay":true,"visits":[["8:15–9:45AM","Farewell breakfast at Kavárna Obecní dům"]],"label":"H"},{"ll":[50.08724,14.42776],"n":3,"stay":false,"visits":[["9:45–10:45AM","The Powder Tower & a last walk"]],"label":"2"},{"ll":[50.10778,14.26733],"n":4,"stay":false,"visits":[["12:30–1:15PM","Dhuhr & Asr at the airport"]],"label":"3"}],"seq":[1,2,3,4]}],"overview":{"bases":[{"name":"Vienna","ll":[48.2082,16.3738],"when":"Dec 17–20","trip":false},{"name":"Salzburg","ll":[47.8095,13.055],"when":"Dec 20–22","trip":false},{"name":"Hallstatt","ll":[47.5622,13.6493],"when":"Dec 22–23","trip":false},{"name":"Leogang","ll":[47.4333,12.718],"when":"Dec 23–26 · Forsthofalm","trip":false},{"name":"Innsbruck","ll":[47.2692,11.4041],"when":"Dec 26–28","trip":false},{"name":"Munich","ll":[48.1374,11.5755],"when":"Dec 28–31","trip":false},{"name":"Neuschwanstein","ll":[47.5576,10.7498],"when":"Dec 29","trip":true},{"name":"Tegernsee","ll":[47.6952,11.7617],"when":"Dec 30","trip":true},{"name":"Prague","ll":[50.0755,14.4378],"when":"Dec 31 – Jan 3","trip":false}],"legs":[{"a":[48.2082,16.3738],"b":[47.8095,13.055],"label":"Vienna → Salzburg","when":"Dec 20 · train","color":"#0F7B8A","dash":false},{"a":[47.8095,13.055],"b":[47.5622,13.6493],"label":"Salzburg → Hallstatt","when":"Dec 22 · train + ferry","color":"#2E86AB","dash":false},{"a":[47.5622,13.6493],"b":[47.4333,12.718],"label":"Hallstatt → Leogang","when":"Dec 23 · train","color":"#3A7D44","dash":false},{"a":[47.4333,12.718],"b":[47.2692,11.4041],"label":"Leogang → Innsbruck","when":"Dec 26 · train","color":"#00897B","dash":false},{"a":[47.2692,11.4041],"b":[48.1374,11.5755],"label":"Innsbruck → Munich","when":"Dec 28 · train","color":"#283593","dash":false},{"a":[48.1374,11.5755],"b":[47.5576,10.7498],"label":"Munich → Neuschwanstein","when":"Dec 29 · car, day trip","color":"#6A1B9A","dash":true},{"a":[48.1374,11.5755],"b":[47.6952,11.7617],"label":"Munich → Tegernsee","when":"Dec 30 · car, day trip","color":"#00838F","dash":true},{"a":[48.1374,11.5755],"b":[50.0755,14.4378],"label":"Munich → Prague","when":"Dec 31 · train","color":"#E65100","dash":false}]}}</script><script>
+(function () {
+  const D = JSON.parse(document.getElementById('tripmap-data').textContent);
+  const E = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  const tiles = () => L.layerGroup([
+    L.tileLayer(E + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom: 16 }),
+    L.tileLayer(E + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 })]);
+  const opts = { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomSnap: 0.25, attributionControl: true };
+  const arc = (a, b, bend) => { const pts = [], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+    const c = [mx - dy * bend, my + dx * bend]; for (let i = 0; i <= 40; i++) { const t = i / 40;
+      pts.push([(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]]); } return pts; };
+  // overview
+  const ov = document.getElementById('map-overview');
+  if (ov) {
+    const m = L.map(ov.querySelector('.map'), opts); tiles().addTo(m); const all = [];
+    D.overview.legs.forEach(l => { const line = arc(l.a, l.b, 0.18); all.push(...line);
+      L.polyline(line, { color: '#fff', weight: 8, opacity: .9 }).addTo(m);
+      L.polyline(line, { color: l.color, weight: 4, opacity: 1, dashArray: l.dash ? '2 9' : null, lineCap: 'round' }).bindTooltip(`<b>${l.label}</b><br>${l.when}`, { sticky: true }).addTo(m); });
+    D.overview.bases.forEach(b => { all.push(b.ll);
+      L.marker(b.ll, { icon: L.divIcon({ className: '', html: `<div class="tm-base${b.trip ? ' trip' : ''}"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] }) })
+        .bindTooltip(`${b.name}<small>${b.when}</small>`, { permanent: true, direction: b.name === 'Leogang' || b.name === 'Neuschwanstein' ? 'bottom' : 'right', className: 'tm-lbl', offset: [8, 0] }).addTo(m); });
+    m.fitBounds(L.latLngBounds(all), { padding: [36, 36] });
+  }
+  // day maps
+  D.days.forEach(d => {
+    const el = document.getElementById('map-d' + d.day); if (!el) return;
+    const m = L.map(el.querySelector('.map'), opts); tiles().addTo(m);
+    const byN = {}; d.places.forEach(p => byN[p.n] = p);
+    const line = d.seq.map(n => byN[n].ll);
+    if (line.length > 1) { L.polyline(line, { color: '#fff', weight: 7, opacity: .85 }).addTo(m);
+      L.polyline(line, { color: d.color, weight: 3.5, opacity: .95, dashArray: '1 7', lineCap: 'round' }).addTo(m); }
+    d.places.forEach(p => {
+      const html = `<div class="tm-pin${p.stay ? ' stay' : ''}" style="background:${d.color}">${p.label}</div>`;
+      L.marker(p.ll, { icon: L.divIcon({ className: '', html, iconSize: [26, 26], iconAnchor: [13, 13] }), zIndexOffset: p.stay ? 500 : 0 })
+        .bindPopup(p.visits.map(v => `<b>${v[0]}</b> · ${v[1]}`).join('<br>')).addTo(m); });
+    const b = L.latLngBounds(d.places.map(p => p.ll)); m.fitBounds(b, { padding: [30, 30], maxZoom: 15 });
+  });
+})();
+</script><!--/MAPS:BODY-->
 </body>
 </html>

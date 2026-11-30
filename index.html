@@ -430,8 +430,6 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   html[data-theme="dark"] .tripmap .map { background:#1b1f26; }
   html[data-theme="dark"] .chapter, html[data-theme="dark"] .day:nth-of-type(even), html[data-theme="dark"] .music { background:#12161d; }
   html[data-theme="dark"] .booking th { background:#1d222a; color:var(--text); }
-  html[data-theme="dark"] .card { background:linear-gradient(160deg,#1b2029 0%,#151a21 100%); }
-  html[data-theme="dark"] .card--love { background:linear-gradient(160deg,#2a1c23 0%,#1a1519 100%); }
   html[data-theme="dark"] .notes strong { color:var(--gold-2); }
   html[data-theme="dark"] .stat { background:rgba(23,27,34,.88); color:var(--text); }
   html[data-theme="dark"] .leaflet-popup-content b { color:var(--text); }
@@ -447,6 +445,25 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   .theme-toggle:hover { transform:scale(1.08); }
 }
 @media print { .theme-toggle { display:none !important; } }
+</style>
+<style id="card-design">
+@media screen {
+  main > section > .cards, .cards { gap: 18px; }
+  .card, .card--love { padding: 26px 28px 16px; border: 1px solid var(--hair); border-radius: 22px;
+    background: linear-gradient(165deg, var(--card) 0%, #fbf8f1 100%); box-shadow: var(--shadow); }
+  .card .card-label { color: var(--gold); letter-spacing: .16em; }
+  .card h4 { margin: 8px 0 12px; }
+  .card li { padding: 11px 0 11px 20px; }
+  .card li::before { content: "–"; color: var(--gold); }
+  .card--love { margin-top: 28px; border-color: rgba(196,104,122,.35); background: linear-gradient(165deg, var(--card) 0%, #fdf1f3 100%); }
+  .card--love .card-label { color: var(--rose); }
+  .card--love li::before { color: var(--rose); }
+  html[data-theme="dark"] .card { background: linear-gradient(165deg, #1a1f28 0%, #141920 100%); border-color: rgba(255,255,255,.07);
+    box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 22px 44px -26px rgba(0,0,0,.85); }
+  html[data-theme="dark"] .card .card-label, html[data-theme="dark"] .card li::before { color: var(--gold-2); }
+  html[data-theme="dark"] .card--love { background: linear-gradient(165deg, #251b21 0%, #171418 100%); border-color: rgba(228,143,160,.28); }
+  html[data-theme="dark"] .card--love .card-label, html[data-theme="dark"] .card--love li::before { color: var(--rose); }
+}
 </style>
 </head>
 <body>

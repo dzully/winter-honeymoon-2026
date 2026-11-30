@@ -131,6 +131,36 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
 .static .slide, .static .slide *, .static .hint, .static .bar, .static #snow { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .slide.active .bg, .slide.active .frame .art { animation: none; } #snow { display: none; } }
 </style>
+<style id="collage-css">
+.collage{background:radial-gradient(ellipse at 55% 45%,#1b3340 0%,var(--night) 72%)}
+.collage .ttl{position:absolute;left:6vw;top:8vh;z-index:3;max-width:28vw}
+.collage .ttl .k{font:500 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2)}
+.collage .ttl h2{font:300 clamp(34px,4.4vw,62px)/1.05 var(--serif);color:var(--snow);margin:12px 0 0}
+.collage .ttl h2 em{color:var(--gold-2);font-style:italic}
+.collage .ttl p{font:italic 300 clamp(15px,1.35vw,20px)/1.45 var(--serif);color:rgba(251,251,253,.72);margin-top:10px}
+.collage .ttl .heart{display:block;margin-top:16px;color:var(--cran);font-size:20px;opacity:.9}
+.collage .pw{position:absolute}
+.pola{width:100%;height:100%;background:#fbf8f1;padding:10px 10px 46px;box-sizing:border-box;box-shadow:0 22px 46px rgba(0,0,0,.5);border-radius:2px;transform:rotate(var(--rot,0deg))}
+.pola .ph{width:100%;height:100%;background:var(--img) center/cover}
+.pola .cp{position:absolute;left:0;right:0;bottom:13px;text-align:center;font:italic 400 clamp(14px,1.3vw,19px)/1 var(--serif);color:#3b3530}
+.mos{position:absolute;right:5vw;top:9vh;bottom:9vh;width:60vw;display:grid;gap:12px}
+.mos .t{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.45);outline:1px solid rgba(230,195,120,.35);outline-offset:-1px}
+.mos .t .ph,.tri .t .ph{position:absolute;inset:0;background:var(--img) center/cover;transform:scale(1.03);transition:transform 9s var(--ease)}
+.active .mos .t .ph,.active .tri .t .ph{transform:scale(1.11)}
+.mos .t .cp,.tri .t .cp,.strip .fr .cp{position:absolute;left:14px;right:14px;bottom:12px;font:italic 400 clamp(15px,1.35vw,19px)/1.15 var(--serif);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.mos .t:after,.tri .t:after,.strip .fr:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%)}
+.mos .t .cp,.tri .t .cp,.strip .fr .cp{z-index:2}
+.tri{position:absolute;right:5vw;top:10vh;bottom:10vh;width:60vw;display:flex;gap:16px}
+.tri .t{position:relative;flex:1;overflow:hidden;border-radius:999px 999px 12px 12px;box-shadow:0 18px 40px rgba(0,0,0,.45);outline:1px solid rgba(230,195,120,.4);outline-offset:-1px}
+.stripw{position:absolute;left:-2vw;right:-2vw;bottom:9vh}
+.strip{position:relative;background:#101010;padding:30px 3vw;display:flex;gap:14px;justify-content:center;transform:rotate(var(--rot,-2.5deg));box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.strip:before,.strip:after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(251,251,253,.82) 16px 28px,transparent 28px 44px)}
+.strip:before{top:10px}.strip:after{bottom:10px}
+.strip .fr{position:relative;flex:0 0 auto;width:var(--w,20vw);height:34vh;border-radius:3px;overflow:hidden;background:var(--img) center/cover}
+.credits .list{position:absolute;left:6vw;right:6vw;top:30vh;bottom:8vh;columns:3;column-gap:3vw;font:300 12px/1.5 var(--sans);color:rgba(251,251,253,.7)}
+.credits .list p{break-inside:avoid;margin:0 0 8px}
+.credits .list b{color:var(--gold-2);font-weight:500}
+</style>
 </head>
 <body>
 <div class="deck" id="deck">
@@ -186,6 +216,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
     </div>
     <div class="cap r" style="--d:2.8s">The Christkindlmarkt before Vienna's City Hall</div>
   </section>
+<section class="slide collage"><div class="ttl"><p class="k r" style="--d:.3s">Vienna · in little moments</p><h2 class="r" style="--d:.6s">Snow, gold <em>&amp; us</em></h2><p class="r" style="--d:.9s">Five small things we will keep.</p><span class="heart r" style="--d:1.2s">♡</span></div><div class="pw r" style="--d:1.4s;left:35vw;top:9vh;width:24vw;height:36vh"><div class="pola" style="--rot:-5deg"><div class="ph" style="--img:url(img/vienna-1.jpg)"></div><div class="cp">the wheel, after dark</div></div></div><div class="pw r" style="--d:1.7s;left:62vw;top:7vh;width:22vw;height:34vh"><div class="pola" style="--rot:4deg"><div class="ph" style="--img:url(img/vienna-2.jpg)"></div><div class="cp">under the Graben lights</div></div></div><div class="pw r" style="--d:2.0s;left:43vw;top:48vh;width:22vw;height:36vh"><div class="pola" style="--rot:3deg"><div class="ph" style="--img:url(img/vienna-4.jpg)"></div><div class="cp">Sachertorte for two</div></div></div><div class="pw r" style="--d:2.3s;left:68vw;top:46vh;width:24vw;height:35vh"><div class="pola" style="--rot:-3deg"><div class="ph" style="--img:url(img/vienna-5.jpg)"></div><div class="cp">the palace, lit for us</div></div></div><div class="pw r" style="--d:2.6s;left:7vw;top:52vh;width:23vw;height:34vh"><div class="pola" style="--rot:-2deg"><div class="ph" style="--img:url(img/vienna-3.jpg)"></div><div class="cp">a mug of Kinderpunsch</div></div></div></section>
+
 
   <!-- 5 · the kiss -->
   <section class="slide">
@@ -219,6 +251,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
     </div>
     <div class="cap r" style="--d:2.8s">The old town and Hohensalzburg under snow</div>
   </section>
+<section class="slide collage"><div class="ttl"><p class="k r" style="--d:.3s">Salzburg · in little moments</p><h2 class="r" style="--d:.6s">Sweet <em>Salzburg</em></h2><p class="r" style="--d:.9s">Mozart’s lanes, and a dessert shaped like three hills.</p><span class="heart r" style="--d:1.2s">♡</span></div><div class="mos" style="grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:1fr 1fr"><div class="t r" style="--d:1.3s;grid-area:1/1/3/2"><div class="ph" style="--img:url(img/salzburg-2.jpg)"></div><div class="cp">where Mozart was born</div></div><div class="t r" style="--d:1.6s;grid-area:1/2/2/3"><div class="ph" style="--img:url(img/salzburg-3.jpg)"></div><div class="cp">three sweet hills</div></div><div class="t r" style="--d:1.9s;grid-area:1/3/2/4"><div class="ph" style="--img:url(img/salzburg-5.jpg)"></div><div class="cp">Advent sweets</div></div><div class="t r" style="--d:2.2s;grid-area:2/2/3/4"><div class="ph" style="--img:url(img/salzburg-4.jpg)"></div><div class="cp">Mirabell in winter</div></div></div></section>
+
 
   <!-- 7 · hallstatt -->
   <section class="slide" data-snow>
@@ -238,6 +272,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
     </div>
     <div class="cap r" style="--d:2.8s">Hallstatt mirrored beneath snowy mountains</div>
   </section>
+<section class="slide collage"><div class="ttl"><p class="k r" style="--d:.3s">Hallstatt · in little moments</p><h2 class="r" style="--d:.6s">Still water, <em>still us</em></h2><p class="r" style="--d:.9s">One night in the quietest village in the Alps.</p><span class="heart r" style="--d:1.2s">♡</span></div><div class="tri"><div class="t r" style="--d:1.3s"><div class="ph" style="--img:url(img/hallstatt-1.jpg)"></div><div class="cp">the village at night</div></div><div class="t r" style="--d:1.6s"><div class="ph" style="--img:url(img/hallstatt-2.jpg)"></div><div class="cp">the lake, like glass</div></div><div class="t r" style="--d:1.9s"><div class="ph" style="--img:url(../images/hallstatt.jpg)"></div><div class="cp">a postcard, for real</div></div></div></section>
+
 
   <!-- 8 · leogang -->
   <section class="slide" data-snow>
@@ -257,6 +293,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
     </div>
     <div class="cap r" style="--d:2.8s">Fresh snow in the Salzburg Alps</div>
   </section>
+<section class="slide collage"><div class="ttl"><p class="k r" style="--d:.3s">The mountains · in little moments</p><h2 class="r" style="--d:.6s">Our white <em>Christmas</em></h2><p class="r" style="--d:.9s">Ski lessons, sleigh bells and a pool in the snow.</p><span class="heart r" style="--d:1.2s">♡</span></div><div class="stripw"><div class="strip" style="--rot:-2.5deg"><div class="fr r" style="--d:1.3s;--w:24vw;--img:url(img/alps-3.jpg)"><div class="cp">sunset on the peaks</div></div><div class="fr r" style="--d:1.6s;--w:20vw;--img:url(img/alps-2.jpg)"><div class="cp">our first runs</div></div><div class="fr r" style="--d:1.9s;--w:24vw;--img:url(../images/leogang.jpg)"><div class="cp">Christmas in the snow</div></div></div></div></section>
+
 
   <!-- 9 · innsbruck -->
   <section class="slide">
@@ -276,6 +314,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
     </div>
     <div class="cap r" style="--d:2.8s">The Inn river beneath the Nordkette</div>
   </section>
+<section class="slide collage"><div class="ttl"><p class="k r" style="--d:.3s">Innsbruck · in little moments</p><h2 class="r" style="--d:.6s">Peaks <em>&amp; sparkle</em></h2><p class="r" style="--d:.9s">A golden roof, a giant’s garden, mountains at the end of every street.</p><span class="heart r" style="--d:1.2s">♡</span></div><div class="mos" style="grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr"><div class="t r" style="--d:1.3s;grid-area:1/1/3/2"><div class="ph" style="--img:url(img/innsbruck-2.jpg)"></div><div class="cp">mountains at the end of the street</div></div><div class="t r" style="--d:1.6s;grid-area:1/2/2/3"><div class="ph" style="--img:url(img/innsbruck-1.jpg)"></div><div class="cp">the Golden Roof</div></div><div class="t r" style="--d:1.9s;grid-area:2/2/3/3"><div class="ph" style="--img:url(img/innsbruck-3.jpg)"></div><div class="cp">the giant’s garden</div></div></div></section>
+
 
   <!-- 10 · munich -->
   <section class="slide">
@@ -295,6 +335,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
     </div>
     <div class="cap r" style="--d:2.8s">Marienplatz, glowing at night</div>
   </section>
+<section class="slide collage"><div class="ttl"><p class="k r" style="--d:.3s">Munich · in little moments</p><h2 class="r" style="--d:.6s">A Bavarian <em>fairy tale</em></h2><p class="r" style="--d:.9s">A castle in the snow, a mountain lake, and the city by night.</p><span class="heart r" style="--d:1.2s">♡</span></div><div class="stripw"><div class="strip" style="--rot:2deg"><div class="fr r" style="--d:1.3s;--w:22vw;--img:url(img/munich-1.jpg)"><div class="cp">the fairy-tale castle</div></div><div class="fr r" style="--d:1.6s;--w:17vw;--img:url(img/munich-2.jpg)"><div class="cp">the lake in winter</div></div><div class="fr r" style="--d:1.9s;--w:19vw;--img:url(img/munich-3.jpg)"><div class="cp">a little football detour</div></div><div class="fr r" style="--d:2.2s;--w:22vw;--img:url(img/munich-4.jpg)"><div class="cp">Munich, after dark</div></div></div></div></section>
+
 
   <!-- 11 · prague -->
   <section class="slide" data-snow>
@@ -314,6 +356,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
     </div>
     <div class="cap r" style="--d:2.8s">Old Town Square, lit for Christmas</div>
   </section>
+<section class="slide collage"><div class="ttl"><p class="k r" style="--d:.3s">Prague · in little moments</p><h2 class="r" style="--d:.6s">A new year, <em>together</em></h2><p class="r" style="--d:.9s">Spires, angels of light, and our wish on the wall.</p><span class="heart r" style="--d:1.2s">♡</span></div><div class="pw r" style="--d:1.4s;left:36vw;top:8vh;width:27vw;height:36vh"><div class="pola" style="--rot:-4deg"><div class="ph" style="--img:url(img/prague-2.jpg)"></div><div class="cp">the castle across the river</div></div></div><div class="pw r" style="--d:1.7s;left:66vw;top:10vh;width:21vw;height:40vh"><div class="pola" style="--rot:5deg"><div class="ph" style="--img:url(img/prague-3.jpg)"></div><div class="cp">angels on Old Town Square</div></div></div><div class="pw r" style="--d:2.0s;left:10vw;top:50vh;width:21vw;height:38vh"><div class="pola" style="--rot:3deg"><div class="ph" style="--img:url(img/prague-4.jpg)"></div><div class="cp">Vyšehrad at sunset</div></div></div><div class="pw r" style="--d:2.3s;left:45vw;top:50vh;width:26vw;height:36vh"><div class="pola" style="--rot:-3deg"><div class="ph" style="--img:url(img/prague-5.jpg)"></div><div class="cp">our wish on the wall</div></div></div></section>
+
 
   <!-- 12 · moments -->
   <section class="slide" data-snow>
@@ -380,6 +424,8 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
       <p class="sub r" style="--d:2.2s">With all my love</p>
     </div>
   </section>
+<section class="slide collage credits"><div class="ttl"><p class="k r" style="--d:.3s">With thanks</p><h2 class="r" style="--d:.6s">Photo <em>credits</em></h2><p class="r" style="--d:.9s">The extra photographs are freely licensed on Wikimedia Commons.</p></div><div class="list r" style="--d:1.2s"><p><b>vienna-1</b> — Wiener Riesenrad by night · Nicubunu · CC BY-SA 3.0 · Wikimedia Commons</p><p><b>vienna-2</b> — WA1214 54 Graben Vienna Christmas lights 2024 · VasuVR · CC BY 4.0 · Wikimedia Commons</p><p><b>vienna-3</b> — Christmas decorations at the Schönbrunn Christmas Market, Vienna. (159 · traveljunction · CC BY-SA 2.0 · Wikimedia Commons</p><p><b>vienna-4</b> — Sachertorte and Apple Strudel at Hotel Sacher · בר · CC BY-SA 3.0 · Wikimedia Commons</p><p><b>vienna-5</b> — Michaelerplatz with Michaelertrakt Wien at night 2022-08-08 02 · Leonhard Lenz · CC0 · Wikimedia Commons</p><p><b>salzburg-2</b> — Salzburg Getreidegasse 3 Schatz Durchhaus-9151 · Isiwal · CC BY-SA 4.0 · Wikimedia Commons</p><p><b>salzburg-3</b> — Salzburger Nockerln 04 gastronomie 001 · Tourismus Salzburg - original uploader was Salzburg at de.wi · CC BY-SA 3.0 · Wikimedia Commons</p><p><b>salzburg-4</b> — Mirabellgarten im Winter - panoramio · Bohao Zhao · CC BY 3.0 · Wikimedia Commons</p><p><b>salzburg-5</b> — Salzburg - Altstadt - Domplatz Christkindlmarkt - 2023 12 12-6 · Eweht · CC BY-SA 4.0 · Wikimedia Commons</p><p><b>hallstatt-1</b> — Hallstatt at night · Thomas Fabian · CC BY-SA 2.0 · Wikimedia Commons</p><p><b>hallstatt-2</b> — Hallstatter See (203187435) · Ioan Sendroiu · CC0 · Wikimedia Commons</p><p><b>alps-2</b> — Bergstation Asitzbahn Leogang (Winter) · User:F30 · CC BY-SA 2.5 · Wikimedia Commons</p><p><b>alps-3</b> — Peak Lights (181258489) · Matteo · CC BY 3.0 · Wikimedia Commons</p><p><b>innsbruck-1</b> — Goldenes Dachl from Innsbruck 2 · Wilfredor · CC0 · Wikimedia Commons</p><p><b>innsbruck-2</b> — Maria-Theresien-Straße and the Nordkette in winter, Innsbruck · Wilfredor · CC0 · Wikimedia Commons</p><p><b>innsbruck-3</b> — Swarovski Kristallwelten 05 Der Riese · Zairon · CC BY-SA 3.0 · Wikimedia Commons</p><p><b>munich-1</b> — Neuschwanstein, Schwangau, Alemania, 2015-02-15, DD 16 · Diego Delso · CC BY-SA 4.0 · Wikimedia Commons</p><p><b>munich-2</b> — Lake Tegernsee on a sunny winter day viewed from the Wallberg · Sebastian.sauer · CC BY-SA 3.0 · Wikimedia Commons</p><p><b>munich-3</b> — Allianz arena daylight Richard Bartz · Richard Bartz, Munich aka Makro Freak · CC BY-SA 2.5 · Wikimedia Commons</p><p><b>munich-4</b> — View From Olympiaturm (137217761) · Andrei Kim · CC BY-SA 3.0 · Wikimedia Commons</p><p><b>prague-2</b> — Czech-2013-Prague-Prague Castle at dusk · Godot13 · CC BY-SA 4.0 · Wikimedia Commons</p><p><b>prague-3</b> — Christmas market Prague 5321 · Hynek Moravec · CC BY 3.0 · Wikimedia Commons</p><p><b>prague-4</b> — Czech-2013-Prague-Vyšehrad-Saints Peter and Paul · Godot13 · CC BY-SA 4.0 · Wikimedia Commons</p><p><b>prague-5</b> — Lennon Wall Prague 2020 · David Sedlecký · CC BY-SA 4.0 · Wikimedia Commons</p></div></section>
+
 
 </div>
 

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -419,6 +420,27 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
 .leaflet-popup-content b { color: #0b1722; }
 @media print { .tripmap { break-inside: avoid; box-shadow: none; } .tripmap .map { height: 300px; } .tripmap.big .map { height: 420px; } .leaflet-control-zoom { display: none; } }
 </style><!--/MAPS:HEAD-->
+<style id="dark-mode">
+@media screen {
+  html[data-theme="dark"] { --text:#f2f2f5; --text-2:#a3a7b0; --bg:#0e1116; --card:#171b22; --hair:rgba(255,255,255,.10);
+    --shadow:0 2px 6px rgba(0,0,0,.35),0 18px 40px -22px rgba(0,0,0,.75); --cranberry:#ff7088; --rose:#e48fa0; color-scheme:dark; }
+  html[data-theme="dark"] .tripmap .cap { background:var(--card); color:var(--text); }
+  html[data-theme="dark"] .tm-base.trip { background:var(--card); border-color:var(--gold-2); }
+  html[data-theme="dark"] .leaflet-container { background:#1b1f26; }
+  html[data-theme="dark"] .tripmap .map { background:#1b1f26; }
+  html[data-theme="dark"] .tripmap .cap b[style*="#0b1722"] { color:var(--gold-2) !important; }
+  html[data-theme="dark"] .leaflet-tile-pane { filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92); }
+  html[data-theme="dark"] .leaflet-popup-content-wrapper, html[data-theme="dark"] .leaflet-popup-tip { background:var(--card); color:var(--text); }
+  html[data-theme="dark"] .leaflet-control-attribution { background:rgba(23,27,34,.8); color:var(--text-2); }
+  html[data-theme="dark"] .leaflet-control-attribution a { color:var(--gold-2); }
+  html[data-theme="dark"] .leaflet-bar a { background:var(--card); color:var(--text); border-color:var(--hair); }
+  .theme-toggle { position:fixed; right:18px; bottom:18px; z-index:9999; width:46px; height:46px; border-radius:50%;
+    border:1px solid var(--hair); background:var(--card); color:var(--text); box-shadow:var(--shadow);
+    font:20px/1 var(--sf); cursor:pointer; display:grid; place-items:center; transition:transform .2s ease; }
+  .theme-toggle:hover { transform:scale(1.08); }
+}
+@media print { .theme-toggle { display:none !important; } }
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Chapters">
@@ -5133,5 +5155,7 @@ main > section.stats { padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2)
   });
 })();
 </script><!--/MAPS:BODY-->
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark"></button>
+<script>(function(){var b=document.getElementById("themeToggle"),h=document.documentElement;function ic(){b.textContent=h.getAttribute("data-theme")==="dark"?"\u2600":"\u263E";}b.addEventListener("click",function(){var t=h.getAttribute("data-theme")==="dark"?"light":"dark";h.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}ic();});try{var mq=matchMedia("(prefers-color-scheme: dark)");mq.addEventListener("change",function(e){if(!localStorage.getItem("theme")){h.setAttribute("data-theme",e.matches?"dark":"light");ic();}});}catch(e){}ic();})();</script>
 </body>
 </html>

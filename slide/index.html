@@ -3,14 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1722">
+<meta name="theme-color" content="#181715">
 <title>A Winter Honeymoon — Vienna to Prague</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --night: #0b1722; --night-2: #12242c; --pine: #173326;
+  --night: #181715; --night-2: #252320; --pine: #1f1e1b;
   --gold: #c99a3e; --gold-2: #e6c378; --cran: #b4233a; --snow: #fbfbfd;
   --serif: 'Cormorant Garamond', 'New York', 'Iowan Old Style', 'Hoefler Text', Georgia, serif;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
@@ -31,13 +28,13 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
 .bg { position: absolute; inset: -3%; background: var(--img) center / cover no-repeat; transform: scale(1.14); will-change: transform; }
 .slide.active .bg { animation: kenburns 18s var(--ease) forwards; }
 @keyframes kenburns { from { transform: scale(1.16) translate3d(0, 0, 0); } to { transform: scale(1.03) translate3d(var(--kx, 0), var(--ky, 0), 0); } }
-.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 23, 34, .45) 0%, rgba(11, 23, 34, .1) 38%, rgba(11, 23, 34, .88) 100%); }
-.shade.side { background: linear-gradient(90deg, rgba(11, 23, 34, .95) 0%, rgba(11, 23, 34, .8) 36%, rgba(11, 23, 34, .3) 66%, rgba(11, 23, 34, .05) 100%), linear-gradient(0deg, rgba(11, 23, 34, .7), transparent 45%); }
-.shade.deep { background: radial-gradient(ellipse at 50% 50%, rgba(11, 23, 34, .5), rgba(11, 23, 34, .88) 78%); }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24, 23, 21, .45) 0%, rgba(24, 23, 21, .1) 38%, rgba(24, 23, 21, .88) 100%); }
+.shade.side { background: linear-gradient(90deg, rgba(24, 23, 21, .95) 0%, rgba(24, 23, 21, .8) 36%, rgba(24, 23, 21, .3) 66%, rgba(24, 23, 21, .05) 100%), linear-gradient(0deg, rgba(24, 23, 21, .7), transparent 45%); }
+.shade.deep { background: radial-gradient(ellipse at 50% 50%, rgba(24, 23, 21, .5), rgba(24, 23, 21, .88) 78%); }
 .glow { position: absolute; inset: 0; background:
   radial-gradient(60vw 60vh at 50% 42%, rgba(201, 154, 62, .14), transparent 70%),
-  radial-gradient(80vw 80vh at 80% 110%, rgba(23, 51, 38, .55), transparent 70%),
-  linear-gradient(180deg, #0b1722, #0e1d29 60%, #0b1722); }
+  radial-gradient(80vw 80vh at 80% 110%, rgba(31, 30, 27, .55), transparent 70%),
+  linear-gradient(180deg, #181715, #0e1d29 60%, #181715); }
 .content { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: 9vh 8vw; }
 .center { align-items: center; text-align: center; }
 .low { justify-content: flex-end; padding-bottom: 13vh; }
@@ -160,6 +157,15 @@ a { color: var(--gold-2); text-decoration: none; border-bottom: 1px solid rgba(2
 .credits .list{position:absolute;left:6vw;right:6vw;top:30vh;bottom:8vh;columns:3;column-gap:3vw;font:300 12px/1.5 var(--sans);color:rgba(251,251,253,.7)}
 .credits .list p{break-inside:avoid;margin:0 0 8px}
 .credits .list b{color:var(--gold-2);font-weight:500}
+</style>
+<style id="design-dec-2026">
+/* Matches the itinerary's December 2026 design: warm charcoal, terracotta accent, Apple system type, one style per heading. */
+:root { --night: #181715; --night-2: #252320; --pine: #1f1e1b; --gold: #cc785c; --gold-2: #e8a68c; --cran: #c2613f; --snow: #faf9f5;
+  --serif: ui-serif, 'New York', 'Iowan Old Style', 'Hoefler Text', Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif; }
+.title em, .h2 em, .chap em, .n em, .collage .ttl h2 em, h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; color: inherit; }
+.kicker, .sign, .chap-no, .dates, .m-s, .n-l, .hint, .collage .ttl .k, .route .when, .route .fl { text-transform: none; letter-spacing: 0; }
+.kicker, .sign, .chap-no, .collage .ttl .k { font-weight: 600; }
 </style>
 </head>
 <body>
